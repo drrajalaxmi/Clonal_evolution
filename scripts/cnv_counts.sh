@@ -1,0 +1,43 @@
+#!/bin/bash
+# get_pyclone_cnv_counts.sh
+
+REFERENCE=$3 
+OUTPUT_FILE=$4
+bed=$2
+OUTPUT_DIR=$1
+mkdir -p "$OUTPUT_DIR"
+shift 4
+CNV_FILES=("$@")
+#echo -e "chromosome\tstart\tend\ttotal_cn\tmajor_cn\tminor_cn\tsample_id" > "$OUTPUT_FILE"
+#chromosome, start, end, Sample_Barcode, copyNumber, minorHaplotypeCopyNumber
+echo -e "chromosome\tstart\tend\tcopyNumber\tminorHaplotypeCopyNumber\tSample_Barcode" > "$OUTPUT_FILE"
+
+# Function to process one sample
+process_sample() {
+    local CNV_VCF="$1"
+    local sample_name=$(basename "$CNV_VCF" _facets.vcf.gz)
+    #local bed="unique_mutations.bed"
+    #local bed="als.tsv.gz"
+    
+    
+    bcftools query \
+        -f '%CHROM\t%POS\t%INFO/END\t%INFO/TCN_EM\t%INFO/LCN_EM\n' "$CNV_VCF" 2>/dev/null | \
+    awk -v sample="$sample_name" '{
+        total_cn = $4
+        minor_cn = $5
+        if (minor_cn == ".") minor_cn = 1
+        #major_cn = total_cn - minor_cn
+        print $1, $2, $3, total_cn, minor_cn, sample
+         }' OFS='\t'
+}
+
+
+export -f process_sample
+export REFERENCE OUTPUT_FILE bed
+
+
+# Process in parallel
+#find . -name "*facets.vcf.gz" | \
+parallel -j "$THREADS" process_sample ::: "${CNV_FILES[@]}"  >> "$OUTPUT_FILE"
+
+

@@ -1,0 +1,43 @@
+### Reference
+
+# General settings
+executor: slurm
+threads: 30
+default-resources:
+  slurm_account: rs2398
+  slurm_partition: main
+
+reference:
+  fa: /projects/sd948/Raji/refGenome/GRCh38/GRCh38.p14.genome.fa
+
+data:
+  name: 10yP3
+  pycloneInput: data/E7P1_P05/pyclone_input_all_mut_cnv_v2.tsv
+  variant: 
+    - data/E7P1_P05/variant/E7P1N05P1_E7P1N05F1.refseq.maf
+    - data/E7P1_P05/variant/E7P1N05P2_E7P1N05F2.refseq.maf
+  cnv:
+    - data/E7P1_P05/cnv/E7P1N05P1_E7P1N05F1.cnv.vcf.annotated.json.gz
+    - data/E7P1_P05/cnv/E7P1N05P2_E7P1N05F2.cnv.vcf.annotated.json.gz
+  tumor_content: data/10yP3/tumor_content_sampleID_W.tsv
+
+process_var_cnv:
+  output_dir: "results/{patient}/pyclone_vi/"
+
+pyclone_vi:
+  num-clusters: 20
+  #n_iters: 10000
+  density: "beta-binomial"  # or "binomial"
+  seed: 42
+  #min_depth: 10
+  #min_vaf: 0.05
+  num-restarts: 10 #100
+  mix-weight-prior: 100 # 10000
+ 
+phyclone:
+  #num-clusters: 10
+  #n_iters: 10000
+  #density: "beta-binomial"  # or "binomial"
+  seed: 1
+  num-particles: 100
+  num-chains: 4

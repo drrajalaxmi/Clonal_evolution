@@ -1,0 +1,27 @@
+name: pyclone-vi
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+channel_priority: strict
+dependencies:
+  - click=8.3.1
+  - h5py=3.15.1
+  - numba=0.63.1
+  - numpy=2.3.5
+  - pandas=2.3.3
+  - pip=25.3
+  - python=3.14.2
+  - scipy=1.17.0
+  - bioconda::pyclone-vi=0.1.6
+  - bioconda::phyclone=0.7.1
+  - networkx
+  - matplotlib
+  - pygraphviz
+  - scikit-bio
+  - seaborn
+  - colorcet
+  - bcftools
+  - samtools
+  - tabix
+  - parallel

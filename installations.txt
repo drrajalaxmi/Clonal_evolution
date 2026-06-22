@@ -1,0 +1,25 @@
+1	conda create -c conda-forge -c bioconda -c nodefaults -n snakemake snakemake
+
+## pyclone 
+2	conda create -c conda-forge -n pyclone-vi --file requirements.txt --yes
+3	pip install git+https://github.com/Roth-Lab/pyclone-vi.git
+4	pyclone-vi fit -i examples/tracerx.tsv -o tracerx.h5 -c 40 -d beta-binomial -r 10
+5	pyclone-vi write-results-file -i tracerx.h5 -o tracerx.tsv
+
+
+## phyclone
+6	conda create --name phyclone phyclone
+7	phyclone run -i INPUT.tsv -c CLUSTERS.tsv -o TRACE.pkl.gz --num-chains 4
+8	phyclone map -i TRACE.pkl.gz -t TREE.nwk -o TABLE.tsv
+9	phyclone consensus -i TRACE.pkl.gz -t TREE.nwk -o TABLE.tsv
+10	phyclone topology-report -i TRACE.pkl.gz -o TOPOLOGY_TABLE.tsv -t SAMPLED_TOPOLOGIES.tar.gz
+
+
+
+
+### trying to get the snakemake work
+
+canda activate neoAntigen
+mamba activate scanneo2
+snakemake --cores all --software-deployment-method conda --conda-frontend conda
+

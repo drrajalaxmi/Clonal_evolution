@@ -1,0 +1,34 @@
+# envs/r_clone.yml
+name: r_clone
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # R base and tools
+  - r-base=4.3.2
+  - r-devtools
+  - r-essentials=4.3  
+  
+  # CRAN packages
+  - r-tidyverse
+  - r-dplyr
+  - r-tidyr
+  - r-stringr
+  - r-readr
+  - r-ggplot2
+  - r-gridbase
+  - r-gridextra
+  - r-igraph
+  - r-packcircles
+  - r-jsonlite
+  - r-data.table
+  
+  # Bioconductor packages
+  - bioconductor-maftools
+  - bioconductor-biomart
+  
+  # System dependencies
+  - gsl
+  - libgit2
+  - libcurl

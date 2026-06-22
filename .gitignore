@@ -1,0 +1,18 @@
+# --- Snakemake Internal Files ---
+.snakemake/
+.shadow/
+report.html
+
+# --- Workflow Output and Data ---
+# Never upload raw sequence data, reference genomes, or heavy results
+data/
+resources/
+results/
+logs/
+
+# --- Environment and Package Managers ---
+# Conda/Mamba environments created during runtime
+.conda/
+venv/
+
+

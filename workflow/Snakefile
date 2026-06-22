@@ -1,0 +1,29 @@
+## Snakefile for clones
+from snakemake.utils import min_version
+
+##### set minimum snakemake version #####
+min_version("8.0.0")
+
+#### setup #######
+configfile: "config/config.yaml"
+
+rule all:
+  input:
+    #expand("data/{patient}", patient=config['data']['name'])
+    #expand("results/{patient}/pyclone_vi/{patient}_pyclone_vi.tsv", patient=config['data']['name'])
+    #expand("results/{patient}/pyclone_vi/{patient}_phyclone_table.tsv", patient=config['data']['name']),
+    #expand("results/{patient}/pyclone_vi/{patient}_phyclone_consensus_table.tsv", patient=config['data']['name'])
+    expand("results/{patient}/pyclone_vi/{patient}_phyclone_consensus_tree_plot.png", patient=config['data']['name'])
+    #expand("results/{patient}/pyclone_vi/pyclone_vi_input.tsv",patient=config['data']['name'])
+    #expand("results/{patient}/normal/{patient}_pon.vcf.gz",patient=config['data']['name'])
+    #expand("results/{patient}/variant/pileup_all_mut.tsv",patient=config['data']['name'])
+    #expand("results/{patient}/cnv/cnv_counts_all_sample.tsv",patient=config['data']['name'])
+    #expand("results/{patient}/pyclone_vi/pyclone_vi_input.tsv",patient=config['data']['name'])
+
+
+#### load rules ####
+include: "rules/pyclone_vi.smk"
+include: "rules/phyclone.smk"
+include: "rules/process_for_clones_input.smk"
+include: "rules/variant_call.smk"
+include: "rules/allele_count.smk"
