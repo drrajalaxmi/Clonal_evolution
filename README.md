@@ -1,7 +1,5 @@
 # 🧬 Snakemake Pipeline:Clonal evolution
 
-[![Pipeline CI](https://github.com[your-username]/[your-repo]/actions/workflows/ci.yml/badge.svg)](https://github.com[your-username]/[your-repo]/actions)
-[![Snakemake](https://shields.io≥8.0-brightgreen.svg)](https://github.io)
 
 A data analysis pipeline built to identify clones and its evolution using the Snakemake workflow management system.
 
@@ -18,10 +16,62 @@ The workflow adheres to Snakemake deployment best practices:
 │   └── config.yaml         # Configuration parameters and data links
 └── workflow/
     ├── Snakefile           # Main workflow execution engine
-    ├── rules/              # Modular pipeline rules
-    └── envs/               # Isolated Conda environment profiles (.yaml)
-  
+    ├── envs/               # Isolated Conda environment profiles (.yaml)
+    └── rules/              # Modular pipelines
+        ├── allele_count.smk
+        ├── phyclone.smk
+        ├── process_for_clones_input.smk
+        ├── pyclone_vi.smk
+        └── variant_call.smk
+
 ```
+
+---
+
+## 🧬 Workflow Architecture and Steps
+
+The workflow executes through 5 key module layers included dynamically from your core `Snakefile` configurations:
+
+```text
+       [Input Files] 
+             │
+             ▼
+     1. Variant Calling & Allele Counting  (variant_call.smk, allele_count.smk)
+             │
+             ▼
+     2. Input Formatting & Normalization   (process_for_clones_input.smk)
+             │
+             ▼
+     3. Clonal Population Clustering       (pyclone_vi.smk)
+             │
+             ▼
+     4. Phylogenetic Tree Construction     (phyclone.smk)
+             │
+             ▼
+    [Output: Consensus Tree Plot (.png)]
+```
+
+### Main Pipeline Stages
+
+1. **Variant Calling (`rules/variant_call.smk`)**
+   Processes sequence datasets to extract genomic variation files and panel-of-normals filtering mechanisms (`_pon.vcf.gz`).
+   
+2. **Allele Counting (`rules/allele_count.smk`)**
+   Generates targeted variant allele depth structures (`pileup_all_mut.tsv`) alongside Copy Number Variation tables (`cnv_counts_all_sample.tsv`).
+
+3. **Data Formatting (`rules/process_for_clones_input.smk`)**
+   Slices, normalizes, and aggregates genomic mutation depths and CNV profiles into a unified matrix file (`pyclone_vi_input.tsv`).
+
+4. **Clonal Clustering (`rules/pyclone_vi.smk`)**
+   Runs deep cellular prevalence clustering to estimate clonal populations and fraction models across sequential tumor profiles (`_pyclone_vi.tsv`).
+
+5. **Phylogenetic Tree Reconstruction (`rules/phyclone.smk`)**
+   Takes cellular clustering properties to deduce explicit evolutionary lineages, writing cross-comparison indices (`_phyclone_table.tsv`, `_phyclone_consensus_table.tsv`) and plotting final trees.
+
+### Target Execution Endpoints
+The ultimate evaluation boundary evaluated by `rule all` loops through patient metrics defined inside your configuration files (`config['data']['name']`) to render visual tree architectures:
+* `results/{patient}/pyclone_vi/{patient}_phyclone_consensus_tree_plot.png`
+
 
 ---
 
@@ -63,17 +113,4 @@ snakemake --cores [number_of_cores] --use-conda
 ```
 
 ---
-
-## 📈 Generating Reports
-
-Snakemake can automatically build an interactive HTML quality control and results report summary. Run the following command after your pipeline completes successfully:
-```bash
-snakemake --report report.html
-```
-
----
-
-## 🤝 Contributions and Feedback
-
-Issues and pull requests are welcome! If you notice any code errors, please open a GitHub issue with reproducible sample errors.
 
